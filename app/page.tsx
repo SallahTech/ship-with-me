@@ -1,438 +1,345 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { 
-  Code2, 
-  Rocket, 
-  Layers, 
-  MessageCircle, 
-  CheckCircle2, 
-  Zap,
+import { LogoMark } from "@/components/logo"
+import {
+  Code2,
+  Rocket,
+  Layers,
+  CheckCircle2,
   Star,
   Clock,
   MessageSquare,
   ArrowRight,
-  Sparkles,
+  ArrowUpRight,
   Mail,
   Instagram,
   Twitter,
-  Linkedin
+  Linkedin,
 } from "lucide-react"
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 }
-}
+const services = [
+  {
+    code: "ITEM 01",
+    icon: Code2,
+    title: "Code Reviews & Performance Fixes",
+    description:
+      "A deep read of your codebase — bottlenecks, security gaps, and the fixes worth doing first, ranked by impact.",
+  },
+  {
+    code: "ITEM 02",
+    icon: Rocket,
+    title: "MVP & Feature Development",
+    description:
+      "Production-ready features and MVPs on React, Next.js, and Node. Clean architecture from the first commit.",
+  },
+  {
+    code: "ITEM 03",
+    icon: Layers,
+    title: "Architecture & Scaling Advice",
+    description:
+      "Straight guidance on system design and scaling decisions, before they turn into expensive rewrites.",
+  },
+]
 
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-}
+const route = [
+  {
+    status: "DISPATCH",
+    title: "Reach out",
+    description: "Send your project details, timeline, and goal. You'll hear back within 24 hours.",
+  },
+  {
+    status: "IN TRANSIT",
+    title: "Quick call or review",
+    description: "A short call to align on scope, or a first pass on your codebase with initial feedback.",
+  },
+  {
+    status: "DELIVERED",
+    title: "Clean, production-ready code",
+    description: "Well-structured, documented code that follows best practice and is ready to deploy.",
+  },
+]
+
+const traits = [
+  { icon: Star, title: "Senior-level experience", description: "Years building production systems at scale" },
+  { icon: Rocket, title: "Startup-focused", description: "I know the urgency and constraints of early-stage work" },
+  { icon: Clock, title: "Fast turnaround", description: "Quick delivery without cutting on quality" },
+  { icon: MessageSquare, title: "Clear communication", description: "Regular updates, transparent process, no surprises" },
+]
+
+const rates = [
+  {
+    name: "Starter",
+    price: "€99",
+    description: "Quick fixes and small improvements",
+    features: ["Code review (up to 500 lines)", "Written feedback report", "Priority fixes list", "Email support"],
+    recommended: false,
+  },
+  {
+    name: "Builder",
+    price: "€499",
+    description: "Feature development and MVPs",
+    features: ["Full feature development", "Code review & refactoring", "Architecture consultation", "1 week turnaround", "Direct communication"],
+    recommended: true,
+  },
+  {
+    name: "Premium",
+    price: "€999+",
+    description: "Complex projects and ongoing support",
+    features: ["Custom scope", "Multi-week projects", "Ongoing support", "Priority scheduling", "Dedicated channel"],
+    recommended: false,
+  },
+]
 
 export default function Home() {
+  const reduceMotion = useReducedMotion()
+  const t = (duration: number) => (reduceMotion ? 0 : duration)
+
   const scrollToContact = () => {
-    const contactSection = document.getElementById('contact')
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
   return (
-    <main className="min-h-screen gradient-bg overflow-hidden">
-      {/* Animated background glow */}
-      <div className="fixed inset-0 gradient-glow pointer-events-none animate-glow" />
-      
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto text-center z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6"
+    <main className="min-h-screen bg-ink text-paper">
+      {/* Top bar */}
+      <header className="sticky top-0 z-30 border-b border-blueline/20 bg-ink/90 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-3 cursor-pointer group -ml-1 pl-1 pr-3 py-2"
+            aria-label="SallahTech — back to top"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass glass-hover mb-8">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-sm text-cyan-300">Available for new projects</span>
-            </div>
+            <LogoMark className="w-8 h-8 flex-shrink-0" />
+            <span className="flex items-baseline gap-2">
+              <span className="font-stencil text-xl tracking-wide uppercase group-hover:text-signal transition-colors">
+                SallahTech
+              </span>
+              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.15em] text-paper-dim">
+                · Ship With Me
+              </span>
+            </span>
+          </button>
+          <button
+            onClick={scrollToContact}
+            className="font-mono text-xs uppercase tracking-[0.15em] text-paper-dim hover:text-signal transition-colors cursor-pointer flex items-center gap-1.5 -mr-3 px-3 py-3"
+          >
+            Contact
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 blueprint-grid" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/70 to-ink" aria-hidden="true" />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pt-32 sm:pb-36">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: t(0.5) }}
+            className="font-mono text-xs sm:text-sm tracking-[0.2em] text-signal uppercase mb-6"
+          >
+            Manifest No. SWM-204 — Available for new projects
           </motion.div>
-          
+
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-cyan-100 to-blue-200 bg-clip-text text-transparent leading-tight"
+            transition={{ duration: t(0.6), delay: t(0.1) }}
+            className="font-stencil uppercase text-6xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight max-w-4xl"
           >
-            I Help Founders Ship Clean,<br />
-            Scalable MVPs — Fast
+            Ship clean code.
+            <br />
+            Ship it fast.
           </motion.h1>
-          
+
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl sm:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto"
+            transition={{ duration: t(0.6), delay: t(0.2) }}
+            className="mt-8 text-lg sm:text-xl text-paper-dim max-w-xl leading-relaxed"
           >
-            React • Next.js • Node • Clean Architecture
+            Freelance software development for founders who need a working product, not a slide deck.
+            React, Next.js, Node — built to scale, documented, and handed off clean.
           </motion.p>
-          
+
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="flex flex-col items-center gap-4"
+            transition={{ duration: t(0.6), delay: t(0.3) }}
+            className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4"
           >
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <a
-                href="https://cal.com/your-username"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative overflow-hidden inline-flex items-center justify-center rounded-md text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-8 py-6 text-lg font-semibold shadow-lg shadow-blue-500/50 hover:shadow-blue-500/70 hover:scale-105 border-2 border-transparent hover:border-cyan-400/50"
-              >
-                {/* Glowing gradient border effect */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 rounded-md opacity-50 group-hover:opacity-75 blur-sm transition-opacity -z-10" />
-                <span className="relative z-10 flex items-center gap-2">
-                  Book a Free Call
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </a>
-              
-              <Button
-                size="lg"
-                variant="outline"
-                className="px-8 py-6 text-lg font-semibold glass glass-hover border-cyan-500/30 text-cyan-300 hover:text-cyan-200 hover:border-cyan-400/50 cursor-pointer"
-              >
-                Get a Code Review
-              </Button>
-            </div>
-            <p className="text-sm text-gray-400 mt-2">Free 15–30 min intro call</p>
+            <a
+              href="https://cal.com/your-username"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="stamp-btn"
+            >
+              Book a free call
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <button onClick={scrollToContact} className="stamp-btn stamp-btn-outline cursor-pointer">
+              Get a code review
+            </button>
           </motion.div>
-        </div>
-        
-        {/* Floating orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
-      </section>
-
-      {/* What I Do Section */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="text-center mb-16"
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: t(0.6), delay: t(0.4) }}
+            className="mt-4 text-sm text-paper-dim font-mono"
           >
-            <motion.h2
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
-            >
-              What I Do
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="text-xl text-gray-400 max-w-2xl mx-auto"
-            >
-              Focused services to get your product to market faster
-            </motion.p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Code2,
-                title: "Code Reviews & Performance Fixes",
-                description: "Deep-dive analysis of your codebase. Identify bottlenecks, security issues, and optimization opportunities. Get actionable feedback with prioritized fixes.",
-                gradient: "from-blue-500/20 to-cyan-500/20",
-                iconColor: "text-blue-400"
-              },
-              {
-                icon: Rocket,
-                title: "MVP & Feature Development",
-                description: "Build production-ready features and MVPs using modern stack. Clean code, scalable architecture, and best practices from day one.",
-                gradient: "from-purple-500/20 to-pink-500/20",
-                iconColor: "text-purple-400"
-              },
-              {
-                icon: Layers,
-                title: "Architecture & Scaling Advice",
-                description: "Strategic guidance on system design, scaling strategies, and technical decisions. Avoid costly mistakes before they happen.",
-                gradient: "from-cyan-500/20 to-blue-500/20",
-                iconColor: "text-cyan-400"
-              }
-            ].map((service, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`glass glass-hover rounded-2xl p-8 bg-gradient-to-br ${service.gradient} border border-white/10`}
-              >
-                <div className={`w-14 h-14 rounded-xl glass flex items-center justify-center mb-6 ${service.iconColor}`}>
-                  <service.icon className="w-7 h-7" />
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-white">{service.title}</h3>
-                <p className="text-gray-300 leading-relaxed">{service.description}</p>
-              </motion.div>
-            ))}
-          </div>
+            Free 15–30 min intro call · reply within 24 hours
+          </motion.p>
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h2
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
-            >
-              How It Works
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="text-xl text-gray-400"
-            >
-              Simple, transparent process
-            </motion.p>
-          </motion.div>
-
-          <div className="space-y-8">
-            {[
-              {
-                step: "01",
-                title: "Reach Out",
-                description: "Send me a message with your project details, timeline, and goals. I'll respond within 24 hours.",
-                icon: MessageCircle
-              },
-              {
-                step: "02",
-                title: "Quick Call or Review",
-                description: "We'll have a brief call to align on scope, or I'll review your codebase and provide initial feedback.",
-                icon: CheckCircle2
-              },
-              {
-                step: "03",
-                title: "I Deliver Clean, Production-Ready Code",
-                description: "You receive well-structured, documented code that follows best practices and is ready to deploy.",
-                icon: Zap
-              }
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass glass-hover rounded-2xl p-8 flex flex-col sm:flex-row items-start gap-6 border border-white/10"
-              >
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-xl glass flex items-center justify-center bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30">
-                    <span className="text-2xl font-bold text-blue-400">{item.step}</span>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-3">
-                    <item.icon className="w-6 h-6 text-cyan-400" />
-                    <h3 className="text-2xl font-bold text-white">{item.title}</h3>
-                  </div>
-                  <p className="text-gray-300 text-lg leading-relaxed">{item.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Me Section */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h2
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
-            >
-              Why Me
-            </motion.h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Star,
-                title: "Senior-Level Experience",
-                description: "Years of experience building production systems at scale",
-                color: "text-yellow-400"
-              },
-              {
-                icon: Rocket,
-                title: "Startup-Focused",
-                description: "I understand the urgency and constraints of early-stage startups",
-                color: "text-blue-400"
-              },
-              {
-                icon: Clock,
-                title: "Fast Turnaround",
-                description: "Quick delivery without compromising on quality",
-                color: "text-green-400"
-              },
-              {
-                icon: MessageSquare,
-                title: "Clear Communication",
-                description: "Regular updates, transparent process, no surprises",
-                color: "text-purple-400"
-              }
-            ].map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass glass-hover rounded-xl p-6 text-center border border-white/10"
-              >
-                <div className={`w-12 h-12 rounded-lg glass flex items-center justify-center mx-auto mb-4 ${feature.color}`}>
-                  <feature.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold mb-2 text-white">{feature.title}</h3>
-                <p className="text-gray-400 text-sm">{feature.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Preview Section */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8">
+      {/* What I Do — manifest */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-blueline/15">
         <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h2
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
-            >
-              Pricing Preview
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="text-xl text-gray-400 mb-2"
-            >
-              Transparent pricing, no hidden fees
-            </motion.p>
-            <motion.p
-              variants={fadeInUp}
-              className="text-lg text-cyan-400 font-semibold"
-            >
-              No long-term contracts
-            </motion.p>
-          </motion.div>
+          <SectionHeading eyebrow="Cargo Manifest" heading="What I Do" reduceMotion={!!reduceMotion} />
+
+          <div className="border-t border-blueline/20">
+            {services.map((service, index) => (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: t(0.5), delay: t(index * 0.08) }}
+                className="group grid grid-cols-1 sm:grid-cols-[120px_48px_1fr] gap-4 sm:gap-8 items-start py-8 border-b border-blueline/20"
+              >
+                <span className="font-mono text-xs tracking-[0.15em] text-signal uppercase">{service.code}</span>
+                <service.icon className="w-6 h-6 text-blueline" />
+                <div>
+                  <h3 className="font-stencil uppercase text-2xl tracking-wide mb-2">{service.title}</h3>
+                  <p className="text-paper-dim leading-relaxed max-w-xl">{service.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works — shipment route */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-blueline/15 bg-ink-2/40">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeading eyebrow="Shipment Route" heading="How It Works" reduceMotion={!!reduceMotion} />
+
+          <div className="relative">
+            {/* Route line */}
+            <motion.div
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: t(0.8), ease: "easeOut" }}
+              style={{ transformOrigin: "top" }}
+              className="absolute left-[27px] sm:left-[31px] top-3 bottom-3 w-px border-l border-dashed border-blueline/50 sm:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: t(0.8), ease: "easeOut" }}
+              style={{ transformOrigin: "left" }}
+              className="hidden sm:block absolute top-[31px] left-[31px] right-[31px] h-px border-t border-dashed border-blueline/50"
+              aria-hidden="true"
+            />
+
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-10 sm:gap-6">
+              {route.map((stop, index) => (
+                <motion.div
+                  key={stop.status}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: t(0.5), delay: t(0.3 + index * 0.15) }}
+                  className="relative flex sm:flex-col gap-5 sm:gap-4 sm:max-w-[260px]"
+                >
+                  <div className="relative z-10 flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-signal bg-ink flex items-center justify-center font-mono text-sm text-signal">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs tracking-[0.15em] text-blueline uppercase">{stop.status}</span>
+                    <h3 className="font-stencil uppercase text-xl tracking-wide mt-1 mb-2">{stop.title}</h3>
+                    <p className="text-paper-dim text-sm leading-relaxed">{stop.description}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Me */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-blueline/15">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeading eyebrow="Why Ship With Me" heading="Why Me" reduceMotion={!!reduceMotion} />
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-blueline/20 border border-blueline/20">
+            {traits.map((trait, index) => (
+              <motion.div
+                key={trait.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: t(0.5), delay: t(index * 0.08) }}
+                className="bg-ink p-7"
+              >
+                <trait.icon className="w-5 h-5 text-signal mb-4" />
+                <h3 className="font-medium text-base mb-2">{trait.title}</h3>
+                <p className="text-paper-dim text-sm leading-relaxed">{trait.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing — rate card */}
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-blueline/15 bg-ink-2/40">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeading eyebrow="Rate Card" heading="Pricing" sub="No long-term contracts." reduceMotion={!!reduceMotion} />
 
           <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Starter",
-                price: "€99",
-                description: "Perfect for quick fixes and small improvements",
-                features: [
-                  "Code review (up to 500 lines)",
-                  "Written feedback report",
-                  "Priority fixes list",
-                  "Email support"
-                ],
-                popular: false
-              },
-              {
-                name: "Builder",
-                price: "€499",
-                description: "Ideal for feature development and MVPs",
-                features: [
-                  "Full feature development",
-                  "Code review & refactoring",
-                  "Architecture consultation",
-                  "1 week turnaround",
-                  "Direct communication"
-                ],
-                popular: true
-              },
-              {
-                name: "Premium",
-                price: "€999+",
-                description: "For complex projects and ongoing support",
-                features: [
-                  "Custom scope",
-                  "Multi-week projects",
-                  "Ongoing support",
-                  "Priority scheduling",
-                  "Dedicated communication channel"
-                ],
-                popular: false
-              }
-            ].map((tier, index) => (
+            {rates.map((tier, index) => (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
+                key={tier.name}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`glass glass-hover rounded-2xl p-8 border-2 ${
-                  tier.popular 
-                    ? "border-cyan-500/50 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 relative" 
-                    : "border-white/10"
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: t(0.5), delay: t(index * 0.1) }}
+                className={`relative perforation p-8 border border-blueline/20 bg-ink flex flex-col ${
+                  tier.recommended ? "border-signal/60" : ""
                 }`}
               >
-                {tier.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full glass border border-cyan-500/50 text-cyan-400 text-sm font-semibold">
-                    Most Popular
+                {tier.recommended && (
+                  <div className="rate-stamp absolute -top-5 right-6 bg-ink px-3 py-1 text-xs font-medium">
+                    Recommended
                   </div>
                 )}
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold mb-2 text-white">{tier.name}</h3>
-                  <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                    {tier.price}
-                  </div>
-                  <p className="text-gray-400 text-sm">{tier.description}</p>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {tier.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-300 text-sm">{feature}</span>
+                <h3 className="font-stencil uppercase text-2xl tracking-wide mb-1">{tier.name}</h3>
+                <p className="text-paper-dim text-sm mb-6">{tier.description}</p>
+                <div className="font-mono tabular text-4xl text-signal mb-6">{tier.price}</div>
+                <ul className="space-y-3 mb-8 flex-1">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-paper-dim">
+                      <CheckCircle2 className="w-4 h-4 text-blueline flex-shrink-0 mt-0.5" />
+                      {feature}
                     </li>
                   ))}
                 </ul>
                 <Button
-                  variant={tier.popular ? "default" : "outline"}
-                  className={`w-full ${
-                    tier.popular 
-                      ? "bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white border-0" 
-                      : "glass-hover border-cyan-500/30 text-cyan-300 hover:text-cyan-200"
+                  onClick={scrollToContact}
+                  className={`w-full rounded-none font-mono text-xs uppercase tracking-[0.12em] h-11 cursor-pointer ${
+                    tier.recommended
+                      ? "bg-signal text-ink hover:bg-signal/90"
+                      : "bg-transparent border border-paper/30 text-paper hover:bg-paper/5"
                   }`}
                 >
-                  Get Started
+                  Get started
                 </Button>
               </motion.div>
             ))}
@@ -440,203 +347,164 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Final CTA Section */}
-      <section className="relative py-32 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="glass glass-hover rounded-3xl p-12 sm:p-16 border border-white/10 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10"
-          >
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-cyan-100 to-blue-200 bg-clip-text text-transparent"
-            >
-              Let's Build Something<br />That Actually Ships
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto"
-            >
-              Ready to move fast without cutting corners? Let's talk about your project.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-            >
-              <Button
-                size="lg"
-                onClick={scrollToContact}
-                className="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white border-0 px-10 py-7 text-lg font-semibold shadow-lg shadow-blue-500/50 hover:shadow-blue-500/70 transition-all cursor-pointer hover:scale-105"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  Contact Me
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Button>
-            </motion.div>
-          </motion.div>
-        </div>
+      {/* Final CTA */}
+      <section className="relative py-28 px-4 sm:px-6 lg:px-8 border-t border-blueline/15 overflow-hidden">
+        <div className="absolute inset-0 blueprint-grid opacity-60" aria-hidden="true" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: t(0.6) }}
+          className="relative max-w-3xl mx-auto text-center"
+        >
+          <h2 className="font-stencil uppercase text-5xl sm:text-6xl leading-[0.95] tracking-tight mb-6">
+            Let&apos;s build something
+            <br />
+            that ships.
+          </h2>
+          <p className="text-lg text-paper-dim mb-10 max-w-md mx-auto">
+            Ready to move fast without cutting corners? Tell me about your project.
+          </p>
+          <button onClick={scrollToContact} className="stamp-btn">
+            Contact me
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </motion.div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="relative py-32 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+      {/* Contact */}
+      <section id="contact" className="relative py-28 px-4 sm:px-6 lg:px-8 border-t border-blueline/15 scroll-mt-16">
         <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="text-center mb-16"
-          >
-            <motion.h2
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
-            >
-              Let's Build Something That Ships
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="text-xl text-gray-400 max-w-2xl mx-auto"
-            >
-              Reach out and I'll respond within 24 hours.
-            </motion.p>
-          </motion.div>
+          <SectionHeading eyebrow="Get In Touch" heading="Tell me about your project" sub="Reach out and I'll reply within 24 hours." reduceMotion={!!reduceMotion} />
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="glass glass-hover rounded-3xl p-8 sm:p-12 border border-white/10 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10"
-          >
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Contact Form (UI Only) */}
-              <div>
-                <h3 className="text-2xl font-bold mb-6 text-white">Send a Message</h3>
-                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      className="w-full px-4 py-3 rounded-lg glass border border-white/10 bg-white/5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      className="w-full px-4 py-3 rounded-lg glass border border-white/10 bg-white/5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      className="w-full px-4 py-3 rounded-lg glass border border-white/10 bg-white/5 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all resize-none"
-                      placeholder="Tell me about your project..."
-                    />
-                  </div>
+          <div className="grid md:grid-cols-2 gap-12 border-t border-blueline/20 pt-12">
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-[0.15em] text-blueline mb-6">Send a message</h3>
+              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+                <div>
+                  <label htmlFor="name" className="block text-sm text-paper-dim mb-2">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    className="w-full px-0 py-2.5 bg-transparent border-0 border-b border-blueline/30 text-paper placeholder-paper-dim/50 focus:outline-none focus:border-signal transition-colors"
+                    placeholder="Your name"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm text-paper-dim mb-2">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    className="w-full px-0 py-2.5 bg-transparent border-0 border-b border-blueline/30 text-paper placeholder-paper-dim/50 focus:outline-none focus:border-signal transition-colors"
+                    placeholder="your@email.com"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="message" className="block text-sm text-paper-dim mb-2">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    className="w-full px-0 py-2.5 bg-transparent border-0 border-b border-blueline/30 text-paper placeholder-paper-dim/50 focus:outline-none focus:border-signal transition-colors resize-none"
+                    placeholder="Tell me about your project..."
+                  />
+                </div>
+                <a
+                  href="mailto:sallahbbc@gmail.com?subject=Project Inquiry&body=Hi, I'd like to discuss my project..."
+                  className="stamp-btn w-full justify-center mt-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  Send via email
+                </a>
+              </form>
+            </div>
+
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-[0.15em] text-blueline mb-6">Or reach out directly</h3>
+              <a
+                href="mailto:sallahbbc@gmail.com"
+                className="flex items-center gap-4 py-4 border-b border-blueline/20 group"
+              >
+                <Mail className="w-5 h-5 text-signal flex-shrink-0" />
+                <div className="flex-1">
+                  <p className="text-xs text-paper-dim">Email</p>
+                  <p className="group-hover:text-signal transition-colors">sallahbbc@gmail.com</p>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-paper-dim group-hover:text-signal transition-colors" />
+              </a>
+
+              <div className="pt-6">
+                <p className="text-xs text-paper-dim mb-4 font-mono uppercase tracking-[0.15em]">Connect on social</p>
+                <div className="flex gap-3">
                   <a
-                    href="mailto:sallahbbc@gmail.com?subject=Project Inquiry&body=Hi, I'd like to discuss my project..."
-                    className="inline-flex items-center justify-center w-full px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold transition-all hover:scale-105 shadow-lg shadow-blue-500/50 hover:shadow-blue-500/70 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+                    href="https://instagram.com/your-username"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-11 h-11 border border-blueline/30 flex items-center justify-center hover:border-signal hover:text-signal transition-colors"
+                    aria-label="Instagram"
                   >
-                    <Mail className="w-5 h-5 mr-2" />
-                    Send via Email
+                    <Instagram className="w-5 h-5" />
                   </a>
-                </form>
-              </div>
-
-              {/* Contact Links */}
-              <div>
-                <h3 className="text-2xl font-bold mb-6 text-white">Or Reach Out Directly</h3>
-                <div className="space-y-4">
                   <a
-                    href="mailto:sallahbbc@gmail.com"
-                    className="flex items-center gap-4 p-4 rounded-xl glass glass-hover border border-white/10 group cursor-pointer transition-all hover:border-cyan-500/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50"
+                    href="https://x.com/your-username"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-11 h-11 border border-blueline/30 flex items-center justify-center hover:border-signal hover:text-signal transition-colors"
+                    aria-label="X (Twitter)"
                   >
-                    <div className="w-12 h-12 rounded-lg glass flex items-center justify-center bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 group-hover:border-blue-400/50 transition-all">
-                      <Mail className="w-6 h-6 text-blue-400" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm text-gray-400">Email</p>
-                      <p className="text-white font-medium group-hover:text-cyan-300 transition-colors">
-                        sallahbbc@gmail.com
-                      </p>
-                    </div>
-                    <ArrowRight className="w-5 h-5 text-gray-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
+                    <Twitter className="w-5 h-5" />
                   </a>
-
-                  <div className="pt-4">
-                    <p className="text-sm text-gray-400 mb-4">Connect on social</p>
-                    <div className="flex gap-4">
-                      <a
-                        href="https://instagram.com/your-username"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-14 h-14 rounded-xl glass glass-hover border border-white/10 flex items-center justify-center group cursor-pointer transition-all hover:border-pink-500/50 hover:bg-pink-500/10 focus:outline-none focus:ring-2 focus:ring-pink-500/50 focus:border-pink-500/50"
-                        aria-label="Instagram"
-                      >
-                        <Instagram className="w-6 h-6 text-gray-400 group-hover:text-pink-400 transition-colors" />
-                      </a>
-                      <a
-                        href="https://x.com/your-username"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-14 h-14 rounded-xl glass glass-hover border border-white/10 flex items-center justify-center group cursor-pointer transition-all hover:border-blue-500/50 hover:bg-blue-500/10 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50"
-                        aria-label="X (Twitter)"
-                      >
-                        <Twitter className="w-6 h-6 text-gray-400 group-hover:text-blue-400 transition-colors" />
-                      </a>
-                      <a
-                        href="https://linkedin.com/in/your-username"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-14 h-14 rounded-xl glass glass-hover border border-white/10 flex items-center justify-center group cursor-pointer transition-all hover:border-cyan-500/50 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50"
-                        aria-label="LinkedIn"
-                      >
-                        <Linkedin className="w-6 h-6 text-gray-400 group-hover:text-cyan-400 transition-colors" />
-                      </a>
-                    </div>
-                  </div>
+                  <a
+                    href="https://linkedin.com/in/your-username"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-11 h-11 border border-blueline/30 flex items-center justify-center hover:border-signal hover:text-signal transition-colors"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="w-5 h-5" />
+                  </a>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="relative py-12 px-4 sm:px-6 lg:px-8 border-t border-white/10">
-        <div className="max-w-6xl mx-auto text-center text-gray-400 text-sm">
-          <p>© {new Date().getFullYear()} Ship With Me. Built with Next.js & Tailwind CSS.</p>
+      <footer className="relative py-10 px-4 sm:px-6 lg:px-8 border-t border-blueline/20">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-paper-dim font-mono">
+          <p>© {new Date().getFullYear()} SallahTech — Ship With Me</p>
+          <p>Built with Next.js &amp; Tailwind CSS</p>
         </div>
       </footer>
     </main>
   )
 }
 
+function SectionHeading({
+  eyebrow,
+  heading,
+  sub,
+  reduceMotion,
+}: {
+  eyebrow: string
+  heading: string
+  sub?: string
+  reduceMotion: boolean
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: reduceMotion ? 0 : 0.5 }}
+      className="mb-14"
+    >
+      <span className="font-mono text-xs tracking-[0.2em] text-signal uppercase">{eyebrow}</span>
+      <h2 className="font-stencil uppercase text-4xl sm:text-5xl tracking-wide mt-3">{heading}</h2>
+      {sub && <p className="text-paper-dim mt-3 max-w-md">{sub}</p>}
+    </motion.div>
+  )
+}

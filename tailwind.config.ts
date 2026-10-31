@@ -18,6 +18,11 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-plex-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        stencil: ["var(--font-stencil)", "var(--font-plex-sans)", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -48,6 +53,21 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // Ship With Me identity palette — blueprint / freight manifest
+        ink: {
+          DEFAULT: "#0B1E2D",
+          2: "#12293C",
+          3: "#1B3A52",
+        },
+        paper: {
+          DEFAULT: "#EAF1F2",
+          dim: "#8CA3AE",
+        },
+        signal: {
+          DEFAULT: "#FF6A2C",
+          dim: "#D9551E",
+        },
+        blueline: "#5FA8C2",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -63,20 +83,10 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "glow": {
-          "0%, 100%": { opacity: "0.5" },
-          "50%": { opacity: "1" },
-        },
-        "float": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "glow": "glow 2s ease-in-out infinite",
-        "float": "float 3s ease-in-out infinite",
       },
     },
   },
@@ -84,4 +94,3 @@ const config = {
 } satisfies Config
 
 export default config
-
